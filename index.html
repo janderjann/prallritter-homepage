@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prallritter – Der Ritter, der nie angreift</title>
+<meta name="description" content="Prallritter ist ein Reflex-Arcade-Spiel für Android: Dein Ritter kann nicht angreifen – er wehrt gegnerische Schüsse mit seiner runden Barriere ab und schickt sie an den Absender zurück.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root{
+    --gold:#e8b64c; --gold-hell:#f7dc8f; --gold-dunkel:#9a7422;
+    --creme:#f6edd8; --creme-matt:#d8cdb2;
+    --stein:#191c26; --stein-2:#212533; --stein-3:#2b3042;
+    --plakette:#241a10; --plakette-2:#2e2113;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--creme);
+    background-color: var(--stein);
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+      radial-gradient(1200px 500px at 50% -80px, rgba(232,182,76,.14), transparent 70%);
+    background-size: 72px 46px, 72px 46px, 100% 100%;
+    line-height: 1.6;
+  }
+  .wrap{max-width: 980px; margin: 0 auto; padding: 0 18px 56px;}
+
+  /* ---------- Bühne / Hero ---------- */
+  header{ text-align:center; padding: 44px 0 8px; }
+  .icon-ring{
+    width: 148px; height: 148px; margin: 0 auto 18px; border-radius: 32px;
+    padding: 5px;
+    background: linear-gradient(160deg, var(--gold-hell), var(--gold) 45%, var(--gold-dunkel));
+    box-shadow: 0 10px 34px rgba(0,0,0,.55), 0 0 0 3px #0d0e13, 0 0 42px rgba(232,182,76,.28);
+  }
+  .icon-ring img{ width:100%; height:100%; display:block; border-radius: 27px; }
+  h1{
+    font-size: clamp(2.5rem, 8vw, 4.2rem); font-weight: 900; letter-spacing: .04em;
+    color: var(--gold);
+    text-shadow: 0 2px 0 #6d5312, 0 4px 0 rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.6);
+  }
+  .claim{
+    margin-top: 2px; font-size: clamp(1rem, 3.4vw, 1.3rem); font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--creme);
+  }
+  .claim::before, .claim::after{ content:"✦"; color: var(--gold); margin: 0 .55em; letter-spacing: 0; }
+  .hook{
+    max-width: 640px; margin: 22px auto 0; font-size: clamp(1.08rem, 3.6vw, 1.3rem);
+  }
+  .hook strong{ color: var(--gold-hell); }
+  .status{
+    display: inline-block; margin-top: 24px; padding: 10px 22px;
+    background: linear-gradient(180deg, var(--plakette-2), var(--plakette));
+    border: 2px solid var(--gold); border-radius: 999px;
+    box-shadow: 0 0 0 3px #0d0e13, inset 0 0 0 1px rgba(247,220,143,.35), 0 8px 22px rgba(0,0,0,.5);
+    font-weight: 700; letter-spacing: .02em;
+  }
+  .status .dot{ color:#7dd87d; }
+  .feature-frame{
+    margin: 30px auto 0; max-width: 860px; padding: 8px; border-radius: 18px;
+    background: linear-gradient(160deg, var(--gold-hell), var(--gold) 40%, var(--gold-dunkel));
+    box-shadow: 0 16px 44px rgba(0,0,0,.6), 0 0 0 3px #0d0e13;
+  }
+  .feature-frame img{ width:100%; display:block; border-radius: 12px; }
+
+  /* ---------- Abschnitte ---------- */
+  section{ margin-top: 54px; }
+  .karte{
+    display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center;
+    background: linear-gradient(180deg, var(--stein-3), var(--stein-2));
+    border: 2px solid rgba(232,182,76,.55); border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 0 0 3px #0d0e13, inset 0 0 0 1px rgba(247,220,143,.18), 0 14px 34px rgba(0,0,0,.5);
+  }
+  .karte.umgekehrt{ grid-template-columns: 1fr 300px; }
+  .karte.umgekehrt .shot{ order: 2; }
+  .shot{
+    border-radius: 14px; padding: 5px;
+    background: linear-gradient(160deg, var(--gold-hell), var(--gold) 45%, var(--gold-dunkel));
+    box-shadow: 0 10px 26px rgba(0,0,0,.55);
+  }
+  .shot img{ width:100%; display:block; border-radius: 10px; }
+  h2{
+    font-size: clamp(1.45rem, 5vw, 2rem); font-weight: 900; letter-spacing: .02em;
+    color: var(--gold); text-shadow: 0 2px 0 rgba(0,0,0,.5); margin-bottom: 10px;
+  }
+  .karte p{ color: var(--creme); font-size: 1.05rem; }
+  .karte ul{ margin: 12px 0 0 1.15em; color: var(--creme-matt); }
+  .karte li{ margin: 5px 0; }
+  .karte li strong{ color: var(--creme); }
+
+  /* ---------- Fair-Plakette ---------- */
+  .fair{
+    background: linear-gradient(180deg, var(--plakette-2), var(--plakette));
+    border: 2px solid var(--gold); border-radius: 18px; padding: 28px 26px;
+    box-shadow: 0 0 0 3px #0d0e13, inset 0 0 0 1px rgba(247,220,143,.3), 0 14px 34px rgba(0,0,0,.5);
+    text-align: center;
+  }
+  .fair p{ max-width: 680px; margin: 8px auto 0; color: var(--creme); }
+  .fair .punkte{
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px;
+  }
+  .fair .punkte span{
+    border:1px solid rgba(232,182,76,.65); border-radius:999px; padding:6px 14px;
+    font-weight:700; font-size:.95rem; background: rgba(0,0,0,.28);
+  }
+
+  /* ---------- Fuss ---------- */
+  footer{
+    margin-top: 60px; padding-top: 22px; text-align:center;
+    border-top: 2px solid rgba(232,182,76,.4); color: var(--creme-matt); font-size: .95rem;
+  }
+  footer a{ color: var(--gold-hell); text-decoration: none; font-weight: 700; }
+  footer a:hover{ text-decoration: underline; }
+  footer .links{ display:flex; gap: 26px; justify-content:center; flex-wrap:wrap; margin-bottom: 12px; }
+
+  @media (max-width: 720px){
+    .karte, .karte.umgekehrt{ grid-template-columns: 1fr; padding: 20px; }
+    .karte.umgekehrt .shot{ order: 0; }
+    .shot{ max-width: 300px; margin: 0 auto; width: 100%; }
+    header{ padding-top: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="icon-ring"><img src="assets/icon.png" alt="Prallritter – Spielsymbol: Ritter mit goldener Barriere" width="512" height="512"></div>
+    <h1>PRALLRITTER</h1>
+    <p class="claim">Der Ritter, der nie angreift</p>
+    <p class="hook">Dein Ritter kann <strong>nicht angreifen</strong>. Alles, was die Gegner auf dich schießen,
+    wehrst du mit deiner runden Barriere ab – und schickst es <strong>im physikalischen Winkel an den Absender zurück</strong>.
+    Stellung, Winkel und Ketten entscheiden. Nicht Dauerfeuer.</p>
+    <p class="status"><span class="dot">●</span>&nbsp; Bald im Google Play Store – der geschlossene Test läuft bereits</p>
+    <div class="feature-frame"><img src="assets/feature.jpg" alt="Prallritter – Ritter mit Barriere vor einem Boss-Gegner" width="1024" height="500"></div>
+  </header>
+
+  <section class="karte">
+    <div class="shot"><img src="assets/kampf.jpg" alt="Kampf auf der Wiese: Der Ritter prallt gegnerische Schüsse zurück" width="540" height="960" loading="lazy"></div>
+    <div>
+      <h2>Wehre ab. Prall zurück.</h2>
+      <p>Gegner schießen – du stellst dich in den Schussweg und lässt das Geschoss an deiner Barriere abprallen.
+      Triff die Gegner mit ihren eigenen Schüssen und baue Ketten für die Ränge S bis C.</p>
+      <ul>
+        <li><strong>Kein Auto-Zielen</strong>, keine versteckten Hilfen – jeder Reflex ist deiner</li>
+        <li><strong>Über 10 Gegnertypen</strong> – vom Schützen bis zum teleportierenden Schatten-Springer</li>
+        <li><strong>Heilung nur zwischen den Wellen</strong> – wer überlebt, plant voraus</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="karte umgekehrt">
+    <div class="shot"><img src="assets/boss.jpg" alt="Bosskampf gegen Magmor, den Lavaspucker" width="540" height="960" loading="lazy"></div>
+    <div>
+      <h2>35 Wellen. 7 Biome. 7 Bosse.</h2>
+      <p>Von der grünen Wiese bis zur Kristallmine: Jede Welt bringt neue Räume, neue Gegner und neue Ereignisse –
+      Vollmond, Schatzregen, Meteor und Sturm inklusive.</p>
+      <ul>
+        <li><strong>7 Bosse</strong> mit eigenen Angriffsmustern – vom Wiesen-Boss Brummel bis zum Kristallgolem in Welle 35</li>
+        <li><strong>Boss-Rush und Endlos-Modus</strong> für alle, die nicht genug bekommen</li>
+        <li><strong>Tages-Herausforderung</strong> und Erfolge über Google Play Games</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="karte">
+    <div class="shot"><img src="assets/schmiede.jpg" alt="Die Schmiede: Ausbau-Spuren für Schaden, Barriere, Ketten und mehr" width="540" height="960" loading="lazy"></div>
+    <div>
+      <h2>Schmiede dich stärker.</h2>
+      <p>In der Schmiede baust du Schaden, Barriere, Ketten, Magnet und Tempo aus – bis zu den Meister-Stufen.
+      Dazu kommt Ausrüstung zum Finden: 21 Gegenstände in 6 Seltenheiten, vom einfachen Fund bis zum mythischen Kern.</p>
+      <ul>
+        <li><strong>5 Barrieren-Formen</strong> für den Ritter, <strong>6 Spiegel-Formen</strong> für Mira, den zweiten Charakter</li>
+        <li><strong>Relikte</strong> mit besonderen Effekten für deinen Spielstil</li>
+        <li>Skins und Designs – sammeln, anprobieren, zeigen</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fair">
+    <h2>Fair &amp; sauber</h2>
+    <p>Prallritter wird von Hand gemacht – eigene Grafik, Animationen und Sounds, kein Baukasten-Look.
+    Alles Spielbare ist kostenlos erspielbar. Werbung gibt es nur als freiwillige Belohnung, nie mitten im Kampf –
+    und mit einem einzigen Einmalkauf ist sie für immer weg. Kein Abo, keine Tricks.</p>
+    <div class="punkte">
+      <span>Kein Konto nötig</span>
+      <span>Offline spielbar</span>
+      <span>Keine Lootboxen</span>
+      <span>Käufe geben Stil, keine Pflicht-Stärke</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://janderjann.github.io/prallritter-datenschutz/">Datenschutzerklärung</a>
+      <a href="mailto:janliepelt@googlemail.com">Kontakt: janliepelt@googlemail.com</a>
+    </div>
+    <p>© 2026 Parry Studios · Prallritter für Android · Wehre ab. Prall zurück. Überlebe Welle 35.</p>
+  </footer>
+
+</div>
+</body>
+</html>
