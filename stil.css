@@ -42,3 +42,16 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:12px;paddi
 .kunst.sechs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:260px}.kunst.sechs svg{width:100%;height:100%}.querig{align-items:start}
 @media(min-width:761px){.quer .kunst{height:260px}}
 .kunst.teile{padding:26px;gap:22px}.kunst.teile img{width:auto;height:100%;max-width:30%;object-fit:contain}.kunst.hoch img{object-position:top}
+
+/* Bereich „Sei beim Start dabei“ */
+nav .rechts{display:flex;gap:8px;align-items:center}nav a.pille{text-decoration:none}nav a.los{background:var(--gelb);box-shadow:0 5px 0 #c98d0c}
+.dabei{background:#ffc52e;scroll-margin-top:0}.dabei .in{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px 56px;align-items:center;padding-bottom:0}
+.dabei .text{padding-bottom:clamp(48px,7vw,88px)}.dabei p{font-size:19px}.dabei .klein{font-size:16px}.dabei .handy{display:block;width:100%;align-self:end}
+.dabei .tun{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}.dabei .tun .knopf{background:var(--navy);color:#fff;box-shadow:0 6px 0 #0c1b30}.dabei .tun .knopf:active{box-shadow:0 2px 0 #0c1b30}.dabei .tun+.klein{margin-top:22px}
+.dabei .dazu{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.dabei .dazu .pille,.ende .pille{text-decoration:none}.dabei .dazu .pille{box-shadow:0 5px 0 #c98d0c}
+.dabei form{margin-top:22px;max-width:60ch}.dabei label{display:block;font-weight:700}.dabei input[type=email]{display:block;width:100%;min-height:54px;margin-top:6px;padding:8px 16px;border:3px solid var(--navy);border-radius:16px;background:#fff;color:var(--navy);font:700 18px Nunito,sans-serif}
+.dabei .ja{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;margin-top:16px;font-size:16px;font-weight:600;line-height:1.45}.dabei .ja input{width:26px;height:26px;margin:0;accent-color:var(--navy)}.dabei .ja a{color:inherit}.dabei .danke{background:#fff;border-radius:18px;padding:16px 20px;margin-top:22px}
+.ende .tun{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;align-items:center}
+.welten{background:#1d8f9c;color:#fff}
+@media(max-width:760px){.dabei .in{grid-template-columns:minmax(0,1fr)}.dabei .text{padding-bottom:0}.dabei .handy{width:min(250px,72%);margin:auto}.dabei .tun .knopf{width:100%}}
+@media(max-width:430px){nav .logo{font-size:21px;gap:7px}nav .logo img{width:36px;height:36px}nav .pille{padding:6px 11px;font-size:14px}}
